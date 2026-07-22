@@ -22,7 +22,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 | `SKILL.md` | 主技能文件——被 Agent 运行时加载执行。YAML 前页（name/description/compatibility/allowed-tools）+ Markdown 指令。修改唯一入口 |
 | `references/best-practices.md` | 研究依据——12 篇论文/报告的详细引用。SKILL.md 中的每个结论都有出处锚定于此 |
 | `references/quality-checklist.md` | 验证清单——长度闸门 + 6 异味检测表。优化模式逐条对照 |
-| `assets/AGENTS.md.tmpl` | 通用模板——初始化模式按此结构起草。6 个必选节（项目/命令/关键路径/原则/边界/踩坑记录） |
+| `assets/AGENTS.md.tmpl` | 通用模板——初始化模式按此结构起草。6 个必选节（项目/命令/关键路径/原则/边界/踩坑记录）+ 1 个可选节（知识沉淀协议） |
 
 ## 原则
 

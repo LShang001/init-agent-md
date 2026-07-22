@@ -26,6 +26,7 @@
 - **渐进披露四层架构** — AGENTS.md → 引用文件 → Skills → Hooks
 - **7 机制决策框架** — 何时用 CLAUDE.md / Rule / Skill / Hook / Subagent / OutputStyle / AppendPrompt（来自 Anthropic 官方指南 2026.06）
 - **160 指令崩溃点警示** — 超过 160 条指令后模型完美遵循率→0%（arXiv 2607.19257）
+- **知识沉淀协议** — 5 条自然语言触发规则（P1-P5），让 Agent 在对话中自主捕获和积累项目知识，无需 hook 或外部机制
 
 ## 量化效果
 
