@@ -1,7 +1,7 @@
 ---
 name: init-agent-md
 description: "创建和优化 AI Agent 项目指令文件。双模式：(1) 初始化——新项目尚无 AGENTS.md 时创建 AGENTS.md + CLAUDE.md；(2) 优化——已有文档但臃肿、过期、指令不生效时审查改进。含 6 种配置异味检测、渐进披露四层架构、7 机制决策框架。触发：新项目搭建、初始化 agent 文档、创建 AGENTS.md、审查/优化/精简 agent 文档、CLAUDE.md 臃肿、AGENTS.md 过长、agent 指令不生效。"
-compatibility: "Requires Claude Code (uses allowed-tools, argument-hint)"
+compatibility: "Designed for all agentskills.io hosts. allowed-tools and argument-hint are Claude Code optimizations, silently ignored by other agents."
 allowed-tools: Read, Write, Edit, Bash, Grep, Glob, WebSearch, WebFetch
 argument-hint: "[init|optimize] [项目路径]"
 ---
@@ -86,6 +86,11 @@ Layer 4 — Hooks（零上下文成本，确定性执行）
 | 会弄脏主会话的副任务 | **Subagent** | 隔离执行，只返回摘要 |
 | 个人偏好 | **用户级配置** | 不污染项目文件 |
 | 一次性特殊要求 | **--append-system-prompt** | 仅当次生效 |
+
+> **跨工具说明**：上表中 Hook/Subagent/路径范围规则 等机制名称来自 Claude Code，但**决策逻辑是通用的**——所有工具都有等价机制：
+> - Claude Code `Hook` ≈ Codex `Lifecycle hooks` ≈ Cursor `Rules (type: always)`
+> - Claude Code `Skill` ≈ Codex/Gemini CLI/Cursor 的 `~/.agents/skills/`（同一标准）
+> - 具体机制名因工具而异，但"确定性执行用自动化、过程性内容用技能、安全边界用硬拦截"的原则不变。
 
 ---
 
