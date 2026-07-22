@@ -132,6 +132,52 @@ Mitiga Labs（2026.06）发现：
 - **每季度**：全量审计——精简、验证、更新、检测 6 异味
 - **重大重构后**：更新路径、原则、踩坑记录
 
+## README.md vs AGENTS.md：写给谁，写什么
+
+这是 AGENTS.md 创作中最常见的混淆——把 AGENTS.md 写成 README 的副本。
+
+### 核心区别
+
+| 维度 | README.md | AGENTS.md |
+|------|-----------|-----------|
+| **读者** | 人（发现项目的人） | AI Agent（在项目里干活的人） |
+| **时机** | 第一次看到项目 | 每次打开项目干活 |
+| **回答的问题** | "这项目是干嘛的？怎么跑起来？" | "我怎么改这个项目？什么东西不能碰？" |
+| **生命周期** | 项目介绍，相对稳定 | 活的——代码改好了对应的指令就删掉 |
+
+### 内容分界线
+
+```
+README.md 写这些：                 AGENTS.md 写这些：
+  ├── 项目定位 + 功能列表            ├── 精确可运行的命令（带完整参数）
+  ├── 徽章、安装、快速开始            ├── Agent 无法推断的架构决策
+  ├── 文档链接、社区、许可证          ├── 绝不修改的文件清单
+  ├── 截图、Demo                    ├── 已验证的易错约定（踩坑记录）
+  └── 贡献指南                      └── 非显然关键路径（附原因）
+```
+
+### 一个例子
+
+**README 写**：
+> 使用 React 19 + Zustand 构建的内部分析面板。`npm install && npm run dev` 即可启动。
+
+**AGENTS.md 写**：
+> 所有 HTTP 请求通过集中式 `apiClient`（自动带 auth token），**禁止直接调用 `fetch`**。`legacy/` 目录含旧组件，仍被 3 个生产页面引用——**不可删除任何内容**。
+
+第一段 Agent 读 `package.json` 就知道。第二段 Agent 读代码也看不出来。
+
+### 判断标准
+
+写完 AGENTS.md 的每一行后问：**"这一行描述的信息，Agent 读 README 或 package.json 能自己发现吗？"**——能 → 删掉。
+
+### 关系：单向引用，不重复
+
+```
+README.md  ←── 人读。AGENTS.md 可以引用它（"项目背景见 README"），但绝不重复它
+AGENTS.md  ←── Agent 读。项目唯一指令源
+CLAUDE.md  ←── 一行 @AGENTS.md。Claude Code 与其他 Agent 共享同一指令
+```
+
 ## 引用来源
 
 - Santos, H.V.F. et al. (2026). "Configuration Smells in AGENTS.md Files." UFMG Brazil.

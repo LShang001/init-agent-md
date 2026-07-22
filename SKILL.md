@@ -137,7 +137,7 @@ Layer 4 — Hooks（零上下文成本，确定性执行）
 成熟度：<概念验证/原型/生产>。技术栈：<语言/框架/数据库>。
 ```
 
-只写 Agent 无法从代码推断的决策。
+只写 Agent 无法从代码推断的决策。**不重复 README**——Agent 会自己读 README。如果项目背景复杂，一行"项目背景见 README"即可。
 
 **第二节：命令（精确可执行）**
 
@@ -327,6 +327,7 @@ Windows 用 `@AGENTS.md` import（symlink 需管理员权限）。macOS/Linux �
 
 | 排除 | 为什么 |
 |------|--------|
+| 项目介绍 / 安装步骤 / 截图 / 许可证 | Agent 会自己读 README——不要重复 |
 | `npm install` / `pip install` 等安装命令 | Agent 知道怎么装依赖 |
 | 目录树 / 文件结构枚举 | Agent 会 `ls` / `tree` |
 | 技术栈列表（"React 19 + Zustand + Vite"） | 可从 `package.json` 读取 |
