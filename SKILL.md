@@ -117,7 +117,7 @@ Layer 4 — Hooks（零上下文成本，确定性执行）
 3. `README.md` → 项目描述、快速开始命令
 4. 代码规范配置（`.eslintrc*`、`tsconfig.json`、`.prettierrc*`、`ruff.toml`、`biome.json`）→ 编码标准
 5. CI 配置（`.github/workflows/`、`Makefile`、`Justfile`、`.gitlab-ci.yml`）→ CI 命令
-6. 旧 agent 文件（`.cursorrules`、`.github/copilot-instructions.md`、`.windsurfrules`）→ 有价值的内容迁移
+6. 旧 agent 文件（`.cursorrules`、`.cursor/rules/*`、`.github/copilot-instructions.md`、`.windsurfrules`）→ 提取仍有效的项目特有规则；忽略已由 linter 覆盖的通用风格规则
 
 ### 第二步 — 起草 AGENTS.md
 
@@ -191,6 +191,18 @@ Layer 4 — Hooks（零上下文成本，确定性执行）
 ```
 
 只放验证过的事实。空的比猜的好。从 Agent 的实际错误中积累——同一个错误犯两次就加一行。
+
+**禁止凭空编造的节**：
+
+> 核心原则：AGENTS.md 中出现的所有内容必须有项目文件（README / wiki / CI 配置 / 代码注释）作为依据。绝不凭空发明。
+
+以下节名如果在项目现有文档中找不到对应内容，绝对不写入 AGENTS.md：
+
+- "常见开发任务" / "Common Development Tasks"
+- "开发技巧" / "Tips for Development"  
+- "支持与文档" / "Support and Documentation"
+- "FAQ" / "常见问题"
+- "贡献指南"（`CONTRIBUTING.md` 链接除外）
 
 ### 第三步 — 质量闸门
 
@@ -303,6 +315,25 @@ Windows 用 `@AGENTS.md` import（symlink 需管理员权限）。macOS/Linux �
 | "规范格式" | "2 空格缩进，单行 ≤80 字符" | 具体才能验证 |
 | "我们有测试" | "`pnpm test -- --coverage`" | 命令优于描述 |
 | "小心数据库操作" | "迁移执行前先备份生产库" | 可验证的行为指引 |
+
+### 排除清单
+
+以下内容**绝对不写**——每一条都有 Agent 可以自动获取的替代来源：
+
+| 排除 | 为什么 |
+|------|--------|
+| `npm install` / `pip install` 等安装命令 | Agent 知道怎么装依赖 |
+| 目录树 / 文件结构枚举 | Agent 会 `ls` / `tree` |
+| 技术栈列表（"React 19 + Zustand + Vite"） | 可从 `package.json` 读取 |
+| 完整 API 文档 / 接口定义 | 链接代替内嵌 |
+| 通用开发建议（"写清晰的错误信息"、"注意性能"） | 已在 Agent 系统提示词中 |
+| linter 已强制的格式规则（分号、引号、缩进） | 一行"格式由 biome 强制"替代 |
+| 依赖列表（含版本号） | `package.json` / `pyproject.toml` 有 |
+| `CONTRIBUTING.md` 的副本 | 一行链接即可 |
+| 常见开发任务 / Tips / FAQ / 支持信息 | 除非项目已有这些文档，否则是凭空编造 |
+| 密钥、token、密码 | 安全红线；配置文件由开发者手动管理 |
+
+> **测试法**：删掉这行，Agent 会因此做不同的/错误的决定吗？不会 → 删掉。
 
 ### 核心规则
 
