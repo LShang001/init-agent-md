@@ -30,18 +30,74 @@
 
 ## 安装
 
-```bash
-# 克隆到 Agent Skills 标准路径
-git clone https://github.com/<your-username>/init-agent-md.git ~/.agents/skills/init-agent-md
+### 前提
 
-# Claude Code 用户：建立 symlink bridge（一次性）
-# Windows (PowerShell):
-cmd /c mklink /D "$env:USERPROFILE\.claude\skills\init-agent-md" "$env:USERPROFILE\.agents\skills\init-agent-md"
-# macOS / Linux:
+- Git（任意版本）
+- 至少一个兼容的 AI 编程工具（见下方工具列表）
+
+### 一步安装
+
+```bash
+git clone https://github.com/LShang001/init-agent-md.git ~/.agents/skills/init-agent-md
+```
+
+`~/.agents/skills/` 是 [Agent Skills 开放标准](https://agentskills.io) 约定的跨工具共用路径。克隆到此路径后，Codex / Gemini CLI / Cursor / OpenCode / Copilot 等工具**自动发现**，无需额外配置。
+
+### 各工具配置
+
+#### Claude Code（需要额外的 bridge）
+
+Claude Code 不从 `~/.agents/skills/` 自动加载技能，需要建立符号链接桥接：
+
+**Windows（PowerShell，无需管理员）：**
+
+```powershell
+# 删除已有目录（如果存在）
+Remove-Item -Force "$env:USERPROFILE\.claude\skills\init-agent-md" -ErrorAction SilentlyContinue
+# 创建 Junction（不需要管理员权限）
+New-Item -ItemType Junction -Path "$env:USERPROFILE\.claude\skills\init-agent-md" -Target "$env:USERPROFILE\.agents\skills\init-agent-md"
+```
+
+> **Junction vs Symlink**：Windows 上 `New-Item -ItemType Junction` 不需要管理员权限，效果等价于目录符号链接。两个路径写入同一份文件，之后只需维护 `~/.agents/` 下的正本。
+
+**macOS / Linux：**
+
+```bash
 ln -s ~/.agents/skills/init-agent-md ~/.claude/skills/init-agent-md
 ```
 
-支持所有 agentskills.io 兼容工具：Claude Code / Codex / Gemini CLI / Cursor / OpenCode / Copilot / Windsurf。
+#### Codex CLI / Gemini CLI / Cursor / OpenCode / Copilot
+
+无需额外配置。这些工具直接读取 `~/.agents/skills/`，克隆即生效。
+
+#### Windsurf
+
+支持 `~/.agents/skills/` 路径，同样克隆即生效。
+
+### 验证安装
+
+启动你的 AI 编程工具，输入以下任一指令，技能应自动加载：
+
+```
+初始化这个项目的 agent 文档
+审查 AGENTS.md 有没有冗余
+我的 CLAUDE.md 太臃肿了，帮我精简
+```
+
+或者在 Claude Code 中手动调用：
+
+```
+/init-agent-md init
+/init-agent-md optimize
+```
+
+### 更新
+
+```bash
+cd ~/.agents/skills/init-agent-md && git pull
+```
+
+Junction/symlink 用户无需额外操作——更新自动同步到所有路径。
 
 ## 文件结构
 
