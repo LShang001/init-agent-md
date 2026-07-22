@@ -5,6 +5,14 @@
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Compatible-blue)](https://agentskills.io)
 [![License](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
+## 最快安装
+
+**告诉你的 AI Agent 这一句话就行：**
+
+> 帮我装 init-agent-md：clone 到 `~/.agents/skills/init-agent-md`，如果用 Claude Code 再加 Junction 到 `~/.claude/skills/`
+
+---
+
 ## 双模式
 
 | 模式 | 做什么 |
